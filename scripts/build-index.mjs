@@ -15,7 +15,7 @@
 import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateIndex } from './validate-index.mjs';
 
@@ -99,7 +99,8 @@ for (const declared of config.plugins ?? []) {
   if (iconFile !== undefined) {
     const source = join(root, dir, iconFile);
     if (!existsSync(source)) throw new Error(`${dir} declares an icon at ${iconFile} that does not exist`);
-    const target = basename(iconFile);
+    /* One icon per plugin name, so two packages cannot overwrite each other. */
+    const target = `${manifest.name.replace(/^@/u, '').replace(/[\\/]/gu, '-')}${extname(iconFile)}`;
     await copyFile(source, join(root, 'icons', target));
     icon = `icons/${target}`;
   }

@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "title": {
+    "en": "hnczt's plugin market",
+    "zh-cn": "hnczt 的插件市场"
+  },
+  "description": {
+    "en": "A self-hosted DeepSeek Harness plugin market maintained in Git.",
+    "zh-cn": "用 Git 维护的自建 DeepSeek Harness 插件市场。"
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": {
+          "en": "Interface",
+          "zh-cn": "界面"
+        }
+      },
+      "tools": {
+        "title": {
+          "en": "Tools",
+          "zh-cn": "工具"
+        }
+      },
+      "workflow": {
+        "title": {
+          "en": "Workflow",
+          "zh-cn": "流程"
+        }
+      }
+    },
+    "labels": {
+      "featured": {
+        "title": {
+          "en": "Featured",
+          "zh-cn": "精选"
+        }
+      },
+      "example": {
+        "title": {
+          "en": "Example",
+          "zh-cn": "示例"
+        }
+      }
+    },
+    "sortKeys": {
+      "order": {
+        "title": {
+          "en": "Suggested order",
+          "zh-cn": "推荐顺序"
+        },
+        "order": "asc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-clock",
+      "title": {
+        "en": "Composer clock",
+        "zh-cn": "输入框时钟"
+      },
+      "description": {
+        "en": "Shows the current local time and date under the message composer.",
+        "zh-cn": "在消息输入框下方显示当前本地时间和日期。"
+      },
+      "icon": "icons/dsh-plugin-clock.svg",
+      "author": "hnczt",
+      "repository": {
+        "url": "https://gitee.com/hnczt/dsh-plugin-market",
+        "directory": "plugins/dsh-plugin-clock"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "clock",
+          "time",
+          "date",
+          "composer",
+          "时钟",
+          "时间"
+        ],
+        "labels": [
+          "featured",
+          "example"
+        ],
+        "sortKeys": {
+          "order": 1
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1794453825,
+          "source": {
+            "type": "git",
+            "url": "https://gitee.com/hnczt/dsh-plugin-market",
+            "commit": "cbc85f20be24c1515d4a60b9e6dd28ca70c54068",
+            "path": "plugins/dsh-plugin-clock"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    }
+  ]
+}
