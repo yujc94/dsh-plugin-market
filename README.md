@@ -18,12 +18,14 @@ scripts/
 ## 快速开始
 
 ```powershell
-node scripts/build-index.mjs       # 生成 index.json
-node scripts/validate-index.mjs    # 离线校验（无问题时打印 ok）
-node scripts/serve.mjs             # 本地索引：http://127.0.0.1:8765/index.json
+.\market.cmd build      # 生成 index.json
+.\market.cmd validate   # 离线校验（无问题时打印 ok）
+.\market.cmd serve      # 本地索引：http://127.0.0.1:8765/index.json
 ```
 
-`git` 需要可用；若 PATH 里没有，`build-index.mjs` 会自动尝试 Windows 常见安装位置。
+`market.cmd` 会自动找 Node.js（PATH → Program Files → DSH 自带运行时），所以本机没装 Node 也能用。等价的手动形式是 `node scripts/build-index.mjs` 等。
+
+`git` 需要可用；本机用 winget 安装的 Git 已在机器 PATH 中（`D:\Program Files\Git\cmd`）。
 
 ## 在 DSH 中启用
 
