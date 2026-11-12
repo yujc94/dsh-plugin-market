@@ -1,0 +1,60 @@
+{
+  "$comment": "Source of truth for index.json. Edit this file, then run: node scripts/build-index.mjs",
+  "title": {
+    "en": "hnczt's plugin market",
+    "zh-cn": "hnczt 的插件市场"
+  },
+  "description": {
+    "en": "A self-hosted DeepSeek Harness plugin market maintained in Git.",
+    "zh-cn": "用 Git 维护的自建 DeepSeek Harness 插件市场。"
+  },
+  "repository": {
+    "$comment": "The Git host this repository is published to. Replace owner/name with your own account once you push. The Git commit of every version is resolved locally, so this URL only has to match the published remote.",
+    "url": "https://gitee.com/hnczt/dsh-plugin-market",
+    "branch": "main"
+  },
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": { "en": "Interface", "zh-cn": "界面" }
+      },
+      "tools": {
+        "title": { "en": "Tools", "zh-cn": "工具" }
+      },
+      "workflow": {
+        "title": { "en": "Workflow", "zh-cn": "流程" }
+      }
+    },
+    "labels": {
+      "featured": {
+        "title": { "en": "Featured", "zh-cn": "精选" }
+      },
+      "example": {
+        "title": { "en": "Example", "zh-cn": "示例" }
+      }
+    },
+    "sortKeys": {
+      "order": {
+        "title": { "en": "Suggested order", "zh-cn": "推荐顺序" },
+        "order": "asc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "dir": "plugins/dsh-plugin-clock",
+      "title": { "en": "Composer clock", "zh-cn": "输入框时钟" },
+      "description": {
+        "en": "Shows the current local time and date under the message composer.",
+        "zh-cn": "在消息输入框下方显示当前本地时间和日期。"
+      },
+      "category": "ui",
+      "labels": ["featured", "example"],
+      "keywords": ["clock", "time", "date", "composer", "时钟", "时间"],
+      "sortKeys": { "order": 1 }
+    }
+  ]
+}

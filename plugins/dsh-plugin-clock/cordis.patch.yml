@@ -1,0 +1,3 @@
+- insert:
+    - id: clock
+      name: dsh-plugin-clock
