@@ -29,17 +29,25 @@ scripts/
 
 ## 在 DSH 中启用
 
-索引地址必须能被 Harness 主进程直接 fetch（不接受重定向）。两种配置方式：
+索引地址必须能被 Harness 主进程直接 fetch（不接受重定向、默认 15 秒超时）。已发布到 GitHub 后，索引地址是：
 
-1. **界面**：插件页的 Discover（市场）标签里添加 `http://127.0.0.1:8765/index.json`。
+```
+https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/index.json
+```
+
+两种配置方式：
+
+1. **界面**：插件页的 Discover（市场）标签里添加上面的地址。
 2. **profile 补丁**：覆盖已有的 `plugin-market` 行，`config` 是整体替换而不是深合并：
 
 ```yaml
 - id: plugin-market
   config:
     indexes:
-      - http://127.0.0.1:8765/index.json
+      - https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/index.json
 ```
+
+GitHub 不可达时，可以在本机跑 `market.cmd serve`，把 `http://127.0.0.1:8765/index.json` 加进同一个 `indexes` 列表。
 
 ## 新增一个插件
 
@@ -55,23 +63,40 @@ scripts/
 
 `build-index.mjs` 会为每个插件取「最后一次改动该目录的提交」作为版本固定的 commit，并用该提交的时间作为 `publishTimestamp`（秒）。
 
-## 发布到 Git 托管平台
+## 发布
 
-推送后把 `market.config.json` 的 `repository.url` 改成真实仓库地址，重新 build 并提交 `index.json`。
+已发布到 **https://github.com/yujc94/dsh-plugin-market**，`market.config.json` 的 `repository.url` 与它一致。
 
-索引地址：
+日常发布流程：
+
+```powershell
+.\market.cmd build      # 重新生成 index.json（会固定每个插件的 commit）
+.\market.cmd validate   # 提交前自检
+git add -A; git commit -m "更新插件"; git push
+```
+
+换成别的托管平台时，改 `market.config.json` 的 `repository.url` 后重新 build。索引地址：
 
 | 平台 | 索引 URL |
 | --- | --- |
-| Gitee | `https://gitee.com/<owner>/<repo>/raw/main/index.json` |
 | GitHub | `https://raw.githubusercontent.com/<owner>/<repo>/main/index.json` |
+| Gitee | `https://gitee.com/<owner>/<repo>/raw/main/index.json` |
 | GitHub（直连不通时） | `https://ghproxy.net/https://raw.githubusercontent.com/<owner>/<repo>/main/index.json` |
 
 发布之后，市场条目可以直接从 Git 提交安装，安装参数形如：
 
 ```
-git+https://gitee.com/<owner>/<repo>#<40 位 commit>&path:/plugins/<目录>
+git+https://github.com/yujc94/dsh-plugin-market.git#<40 位 commit>&path:/plugins/<目录>
 ```
+
+## 在其他电脑上使用
+
+1. 在那台电脑安装 DeepSeek Harness（版本需满足插件声明，例如会话清理要求 `>=0.2.2-rc.1`）。
+2. 插件页的 Discover 标签里添加索引地址：
+   `https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/index.json`
+3. 从市场里点安装即可，Harness 会按索引里固定的 commit 克隆本仓库并安装对应子目录。
+
+访问 GitHub 较慢时，可以先把索引文件下载到本机，用 `market.cmd serve` 或任意静态服务器提供 `http://` 地址后再添加。
 
 ## 已知限制
 
