@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session cleanup",
+    "description": "Adds a delete action to each session's context menu: running work is stopped first, then the session log, cached records, and workspace entry are permanently removed."
+  }
+}

@@ -10,7 +10,7 @@
   },
   "repository": {
     "$comment": "The Git host this repository is published to. Replace owner/name with your own account once you push. The Git commit of every version is resolved locally, so this URL only has to match the published remote.",
-    "url": "https://gitee.com/hnczt/dsh-plugin-market",
+    "url": "https://github.com/hnczt/dsh-plugin-market",
     "branch": "main"
   },
   "engines": {
@@ -55,6 +55,32 @@
       "labels": ["featured", "example"],
       "keywords": ["clock", "time", "date", "composer", "时钟", "时间"],
       "sortKeys": { "order": 1 }
+    },
+    {
+      "dir": "plugins/session-cleanup",
+      "title": { "en": "Session cleanup", "zh-cn": "会话清理" },
+      "description": {
+        "en": "Adds a delete action to each session's context menu: running work is stopped first, then the session log, cached records, and workspace entry are permanently removed.",
+        "zh-cn": "在会话右键菜单中加入删除操作：先停止正在运行的任务，再永久清理会话日志、缓存记录与工作区条目。"
+      },
+      "author": "hnczt",
+      "category": "tools",
+      "labels": ["featured"],
+      "keywords": ["session", "delete", "archive", "cleanup", "context menu", "会话", "删除", "归档", "清理"],
+      "sortKeys": { "order": 2 }
+    },
+    {
+      "dir": "plugins/side-chat",
+      "title": { "en": "Side chat", "zh-cn": "侧边聊天" },
+      "description": {
+        "en": "Starts an independent sidebar conversation with a hidden reference to the current chat; it keeps the current directory and never appears in a Workspace list.",
+        "zh-cn": "从当前会话开启独立侧边对话，沿用当前工作目录，且不会出现在任何工作区列表。"
+      },
+      "author": "hnczt",
+      "category": "ui",
+      "labels": ["featured"],
+      "keywords": ["side chat", "sidebar", "fork", "conversation", "侧边", "聊天", "分支"],
+      "sortKeys": { "order": 3 }
     }
   ]
 }

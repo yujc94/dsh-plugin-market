@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Side chat",
+    "description": "Starts an independent sidebar conversation with a hidden reference to the current chat; it keeps the current directory and never appears in a Workspace list."
+  }
+}

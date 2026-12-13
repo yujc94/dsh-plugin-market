@@ -1,0 +1,4 @@
+# Side chat bundle: forks the current Session into an independent right-Sidebar conversation.
+- insert:
+    - id: side-chat
+      name: '@local/dsh-side-chat'

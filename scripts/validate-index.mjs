@@ -24,8 +24,10 @@ const COMMIT = /^[0-9a-f]{40}$/u;
 const SEGMENT = /^[A-Za-z0-9._@+-]+$/u;
 const SEMVER = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$/u;
 const DATA_ICON = /^data:image\/(?:svg\+xml|png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/u;
-/* A pragmatic stand-in for `semver.validRange`; the Harness does the real check. */
-const RANGE = /^[<>=~^*\s\d.xX|\-]+$/u;
+/* A pragmatic stand-in for `semver.validRange`: version characters, operators and
+   prerelease identifiers, so ranges such as ">=0.2.2-rc.1" pass. The Harness does
+   the authoritative check. */
+const RANGE = /^(?=.*[0-9])[0-9A-Za-z\s.^~<>=|*+\-]+$/u;
 const ICON_MEDIA_TYPES = new Set(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp']);
 const MAX_ICON_BYTES = 32768;
 

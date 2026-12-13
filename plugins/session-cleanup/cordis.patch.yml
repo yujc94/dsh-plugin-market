@@ -1,0 +1,4 @@
+# Session cleanup bundle: Host half (delete route) plus the Client menu row.
+- insert:
+    - id: session-cleanup
+      name: '@local/dsh-session-cleanup'

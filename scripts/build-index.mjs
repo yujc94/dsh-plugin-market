@@ -77,9 +77,17 @@ function repositoryUrl(value) {
 
 const config = JSON.parse(await readFile(join(root, 'market.config.json'), 'utf8'));
 const published = repositoryUrl(flag('--repo-url') ?? config.repository?.url ?? '');
-const engines = config.engines === undefined ? undefined : Object.fromEntries(
-  Object.entries(config.engines).filter(([, range]) => typeof range === 'string' && range !== ''),
-);
+
+/**
+ * The `engines.dsh` ranges a version declares: whatever its own manifest states,
+ * over the market-wide floor in `market.config.json`.
+ */
+function enginesOf(manifest) {
+  const merged = { ...(config.engines ?? {}), ...(manifest.dsh?.engines ?? {}) };
+  return Object.fromEntries(
+    Object.entries(merged).filter(([, range]) => typeof range === 'string' && range.trim() !== ''),
+  );
+}
 
 await mkdir(join(root, 'icons'), { recursive: true });
 const plugins = [];
@@ -118,15 +126,17 @@ for (const declared of config.plugins ?? []) {
   if (declared.description !== undefined) entry.description = declared.description;
   else if (typeof manifest.description === 'string') entry.description = manifest.description;
   if (icon !== undefined) entry.icon = icon;
-  if (typeof author === 'string' && author !== '') entry.author = author;
+  const credited = declared.author ?? author;
+  if (typeof credited === 'string' && credited !== '') entry.author = credited;
   if (typeof manifest.homepage === 'string' && manifest.homepage !== '') entry.homepage = manifest.homepage;
   entry.repository = { url: published, directory: dir };
   if (Object.keys(metadata).length > 0) entry.metadata = metadata;
+  const engines = enginesOf(manifest);
   entry.versions = [{
     version: manifest.version,
     publishTimestamp,
     source: { type: 'git', url: published, commit, path: dir },
-    ...(engines === undefined ? {} : { engines }),
+    ...(Object.keys(engines).length === 0 ? {} : { engines }),
   }];
   plugins.push(entry);
   console.log(`  ${manifest.name}@${manifest.version}  ${commit.slice(0, 12)}  ${dir}`);
