@@ -67,7 +67,7 @@
       "icon": "icons/dsh-plugin-clock.svg",
       "author": "hnczt",
       "repository": {
-        "url": "https://github.com/hnczt/dsh-plugin-market",
+        "url": "https://github.com/yujc94/dsh-plugin-market",
         "directory": "plugins/dsh-plugin-clock"
       },
       "metadata": {
@@ -94,7 +94,7 @@
           "publishTimestamp": 1794453825,
           "source": {
             "type": "git",
-            "url": "https://github.com/hnczt/dsh-plugin-market",
+            "url": "https://github.com/yujc94/dsh-plugin-market",
             "commit": "cbc85f20be24c1515d4a60b9e6dd28ca70c54068",
             "path": "plugins/dsh-plugin-clock"
           },
@@ -117,7 +117,7 @@
       "icon": "icons/local-dsh-session-cleanup.svg",
       "author": "hnczt",
       "repository": {
-        "url": "https://github.com/hnczt/dsh-plugin-market",
+        "url": "https://github.com/yujc94/dsh-plugin-market",
         "directory": "plugins/session-cleanup"
       },
       "metadata": {
@@ -146,7 +146,7 @@
           "publishTimestamp": 1797204514,
           "source": {
             "type": "git",
-            "url": "https://github.com/hnczt/dsh-plugin-market",
+            "url": "https://github.com/yujc94/dsh-plugin-market",
             "commit": "83486dd135cbc9fe0dfd97520b4882f4dc2a601e",
             "path": "plugins/session-cleanup"
           },
@@ -169,7 +169,7 @@
       "icon": "icons/local-dsh-side-chat.svg",
       "author": "hnczt",
       "repository": {
-        "url": "https://github.com/hnczt/dsh-plugin-market",
+        "url": "https://github.com/yujc94/dsh-plugin-market",
         "directory": "plugins/side-chat"
       },
       "metadata": {
@@ -196,7 +196,7 @@
           "publishTimestamp": 1797204514,
           "source": {
             "type": "git",
-            "url": "https://github.com/hnczt/dsh-plugin-market",
+            "url": "https://github.com/yujc94/dsh-plugin-market",
             "commit": "83486dd135cbc9fe0dfd97520b4882f4dc2a601e",
             "path": "plugins/side-chat"
           },

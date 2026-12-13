@@ -10,7 +10,7 @@
   },
   "repository": {
     "$comment": "The Git host this repository is published to. Replace owner/name with your own account once you push. The Git commit of every version is resolved locally, so this URL only has to match the published remote.",
-    "url": "https://github.com/hnczt/dsh-plugin-market",
+    "url": "https://github.com/yujc94/dsh-plugin-market",
     "branch": "main"
   },
   "engines": {
