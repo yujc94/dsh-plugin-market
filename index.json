@@ -67,7 +67,7 @@
       "icon": "icons/dsh-plugin-clock.svg",
       "author": "hnczt",
       "repository": {
-        "url": "https://gitee.com/hnczt/dsh-plugin-market",
+        "url": "https://github.com/hnczt/dsh-plugin-market",
         "directory": "plugins/dsh-plugin-clock"
       },
       "metadata": {
@@ -94,9 +94,111 @@
           "publishTimestamp": 1794453825,
           "source": {
             "type": "git",
-            "url": "https://gitee.com/hnczt/dsh-plugin-market",
+            "url": "https://github.com/hnczt/dsh-plugin-market",
             "commit": "cbc85f20be24c1515d4a60b9e6dd28ca70c54068",
             "path": "plugins/dsh-plugin-clock"
+          },
+          "engines": {
+            "dsh": ">=0.2.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-session-cleanup",
+      "title": {
+        "en": "Session cleanup",
+        "zh-cn": "会话清理"
+      },
+      "description": {
+        "en": "Adds a delete action to each session's context menu: running work is stopped first, then the session log, cached records, and workspace entry are permanently removed.",
+        "zh-cn": "在会话右键菜单中加入删除操作：先停止正在运行的任务，再永久清理会话日志、缓存记录与工作区条目。"
+      },
+      "icon": "icons/local-dsh-session-cleanup.svg",
+      "author": "hnczt",
+      "repository": {
+        "url": "https://github.com/hnczt/dsh-plugin-market",
+        "directory": "plugins/session-cleanup"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "session",
+          "delete",
+          "archive",
+          "cleanup",
+          "context menu",
+          "会话",
+          "删除",
+          "归档",
+          "清理"
+        ],
+        "labels": [
+          "featured"
+        ],
+        "sortKeys": {
+          "order": 2
+        }
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1797204514,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/hnczt/dsh-plugin-market",
+            "commit": "83486dd135cbc9fe0dfd97520b4882f4dc2a601e",
+            "path": "plugins/session-cleanup"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-side-chat",
+      "title": {
+        "en": "Side chat",
+        "zh-cn": "侧边聊天"
+      },
+      "description": {
+        "en": "Starts an independent sidebar conversation with a hidden reference to the current chat; it keeps the current directory and never appears in a Workspace list.",
+        "zh-cn": "从当前会话开启独立侧边对话，沿用当前工作目录，且不会出现在任何工作区列表。"
+      },
+      "icon": "icons/local-dsh-side-chat.svg",
+      "author": "hnczt",
+      "repository": {
+        "url": "https://github.com/hnczt/dsh-plugin-market",
+        "directory": "plugins/side-chat"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "side chat",
+          "sidebar",
+          "fork",
+          "conversation",
+          "侧边",
+          "聊天",
+          "分支"
+        ],
+        "labels": [
+          "featured"
+        ],
+        "sortKeys": {
+          "order": 3
+        }
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797204514,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/hnczt/dsh-plugin-market",
+            "commit": "83486dd135cbc9fe0dfd97520b4882f4dc2a601e",
+            "path": "plugins/side-chat"
           },
           "engines": {
             "dsh": ">=0.2.0"
