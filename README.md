@@ -8,6 +8,7 @@
 index.json            # 生成物：市场索引，DSH 读取这个文件
 market.config.json    # 清单：市场标题、分类/标签、以及要收录哪些插件
 icons/                # 从各插件复制来的图标，供索引以同源相对路径引用
+dist/                 # `pnpm pack` 打出的离线安装包（GitHub 连不上时用）
 plugins/<名称>/       # 一个插件 = 一个 bundle 包
 docs/                 # 图文安装教程与截图
 scripts/
@@ -22,6 +23,7 @@ scripts/
 ```powershell
 .\market.cmd build      # 生成 index.json
 .\market.cmd validate   # 离线校验（无问题时打印 ok）
+.\market.cmd dist       # 打包 dist/*.tgz（GitHub 连不上的机器用它离线安装）
 .\market.cmd serve      # 本地索引：http://127.0.0.1:8765/index.json
 ```
 

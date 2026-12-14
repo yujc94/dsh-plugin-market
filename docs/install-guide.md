@@ -72,6 +72,42 @@ git+https://github.com/yujc94/dsh-plugin-market.git#83486dd135cbc9fe0dfd97520b48
 
 ---
 
+## 装不上 / 连不上 GitHub 时：用离线安装包
+
+上面的两种方式都要求那台电脑**能访问 github.com**。如果它像这样报错：
+
+> 插件安装失败
+> 无法连接 github.com。GitHub 地址和 .tgz 直链不经过安装源，需要本机能直接访问它或配置代理…
+
+说明 pnpm 在解析 Git 地址时连不上 GitHub——「安装源」帮不上忙，GitHub 地址不经过它。这时改用 `dist/` 里已经打好的离线包：
+
+| 文件 | 插件 |
+| --- | --- |
+| `dist/dsh-plugin-clock-1.0.0.tgz` | 输入框时钟 |
+| `dist/local-dsh-session-cleanup-1.1.0.tgz` | 会话清理 |
+| `dist/local-dsh-side-chat-1.0.0.tgz` | 侧边聊天 |
+
+1. 把需要的 `.tgz` 拷到那台电脑（U 盘、网盘、聊天工具传输都行），记住它的绝对路径。
+2. 插件页 →「添加插件」→ 第一个框粘贴 **tgz 的绝对路径**，例如：
+
+   ```
+   C:\Users\28189\Downloads\local-dsh-side-chat-1.0.0.tgz
+   ```
+
+3. 第二个框保持默认「npm 官方源」。
+4. 安装。
+
+`tgz` 里已经包含 `package.json`、`cordis.patch.yml`、`client.js`、`index.js`、`locale/`、`icon.svg`，安装过程不需要再访问 GitHub。
+
+> 如果那台电脑其实能上网、只是 GitHub 不通，也可以先配代理再走 Git 方式：
+>
+> ```powershell
+> git config --global http.proxy http://127.0.0.1:7890
+> git ls-remote https://github.com/yujc94/dsh-plugin-market.git   # 通了再装
+> ```
+>
+> DSH 的安装进程会清理一部分环境变量，所以代理建议写在 `git config` 里，而不是只设 `HTTPS_PROXY`。
+
 ## 安装完成后
 
 - 插件页的「已安装」里会出现对应条目，默认是启用状态；界面没变化就先按 `Ctrl+R` 刷新一次页面。

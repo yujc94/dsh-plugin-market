@@ -20,6 +20,7 @@ set "SCRIPT="
 if /i "%~1"=="build"    set "SCRIPT=%ROOT%scripts\build-index.mjs"
 if /i "%~1"=="validate" set "SCRIPT=%ROOT%scripts\validate-index.mjs"
 if /i "%~1"=="serve"    set "SCRIPT=%ROOT%scripts\serve.mjs"
+if /i "%~1"=="dist"     set "SCRIPT=%ROOT%scripts\pack-tarballs.mjs"
 
 if not defined SCRIPT goto usage
 shift
@@ -27,9 +28,10 @@ shift
 exit /b %ERRORLEVEL%
 
 :usage
-echo Usage: market.cmd ^<build^|validate^|serve^> [options]
+echo Usage: market.cmd ^<build^|validate^|serve^|dist^> [options]
 echo.
 echo   build      regenerate index.json from market.config.json and Git history
 echo   validate   check index.json against the market index format-1 rules
 echo   serve      serve the repository on http://127.0.0.1:8765/index.json
+echo   dist       pack every plugin into dist\ as an offline install tarball
 exit /b 1
