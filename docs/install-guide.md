@@ -174,6 +174,43 @@ Select-String -Path "$p\pnpm-lock.yaml" -Pattern "dsh-plugin-market/main/index.j
 > `@deepseek-ai/dsh-subagent-codex is not in the npm registry… No authorization header was set`
 > 这个包不属于 DSH，也不是本市场的插件，是那台电脑 profile 里的**遗留依赖**。`pnpm add` 会重新解析整个 profile 依赖树，这一条坏掉就足以让整次安装失败——需要单独清掉，否则装什么插件都会报错。
 
+## 修复被写坏的 profile 依赖
+
+如果每次安装都失败，并且日志里出现这两类行：
+
+- `GET https://github.com/<owner>/<repo>/main/index.json`（市场索引地址被当成了插件依赖）
+- `@deepseek-ai/dsh-subagent-codex is not in the npm registry…`（这条依赖解析不了）
+
+那**换任何安装方式都会失败**（包括离线 `.tgz`），因为 `pnpm add` 每次都会重新解析整个 profile 的依赖树，一条坏依赖就足以让整次安装失败。
+
+### 自动修复
+
+先**关闭 DSH Desktop**，然后：
+
+```powershell
+iwr https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/docs/repair-profile.ps1 -OutFile "$env:TEMP\repair.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\repair.ps1"
+```
+
+脚本会：备份 `package.json` 与 `pnpm-lock.yaml` → 删掉这两类依赖 → 同步清理 `dsh.profile.bundles` → 删除锁文件（下次安装会重建）→ 打印改了什么。
+
+- 只想预览：末尾加 `-WhatIf`
+- 想保留 `@deepseek-ai/dsh-subagent-codex`：末尾加 `-KeepSubagentCodex`
+- 备份文件在同目录，文件名带时间戳，可随时还原
+
+### 手动修复
+
+编辑 `%USERPROFILE%\.dsh\profiles\desktop\package.json`：
+
+1. 删除 `dependencies` 里值指向 `.../index.json` 的那一条；
+2. 删除 `@deepseek-ai/dsh-subagent-codex`；
+3. 从 `dsh.profile.bundles` 里删掉这两项对应的名字；
+4. 删除同目录的 `pnpm-lock.yaml`。
+
+然后重启 DSH Desktop，再装插件。
+
+> 市场索引**不应该**出现在 `dependencies` 里：0.3.0-rc.1 把索引源保存在设置中，`package.json` 只记录真正的插件包。如果你的 DSH 比 0.3.0-rc.1 更早，并且添加索引源后 `package.json` 里多出一条 URL 依赖，那正是本问题，升级到 0.3.0-rc.1 可以避免再次发生。
+
 ## 给维护者：改了插件之后
 
 ```powershell
