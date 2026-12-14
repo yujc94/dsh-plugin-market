@@ -1,0 +1,116 @@
+# 在另一台电脑上安装这套插件
+
+适用于 **DSH Desktop 0.3.0-rc.1**（更早的版本界面措辞可能略有差异）。
+
+![两条安装路线](install-routes.png)
+
+## 先记住两点，能少走弯路
+
+1. **这是「一个仓库里放多个插件」的结构**（`plugins/` 下每个子目录一个插件），所以不能用 GitHub 的普通链接直接装。DSH 的单插件对话框只认「仓库根目录就是插件」的地址，本仓库根目录没有 `package.json`。
+2. **对话框里的「安装源」是 npm 源**，只影响 npm 包（以及插件自己的 npm 依赖）去哪下载。装 GitHub 上的插件**不经过**它，保持默认即可。
+
+---
+
+## 方式 A：用「发现」标签 + 索引源（推荐）
+
+索引里已经把每个插件的 commit 固定好了，点一下就能装，后续更新也会亮出来。
+
+1. 打开左侧 **插件** 页。
+2. 切到 **「发现」** 标签（第一次是空态：「还没有插件索引」）。
+3. 点 **「添加索引源」**（已经有索引时：点工具栏的索引下拉 → **「管理索引源…」**）。
+4. 在「索引源」对话框里，把下面这条填进 **「源地址」**，然后点 **「添加」**：
+
+   ```
+   https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/index.json
+   ```
+
+5. 回到「发现」，就能看到三个插件，点 **安装**。
+
+> 「源地址」也可以填 Git 仓库地址 `https://github.com/yujc94/dsh-plugin-market`（注意：**不要**带 `/tree/main/...` 子路径，也不要带末尾斜杠）。填 Git 地址时对话框会多出两个字段：**索引文件路径** 填 `index.json`，**Git 引用** 填 `main`。
+
+---
+
+## 方式 B：用「添加插件」粘贴地址（你截图里的两个框）
+
+![添加插件对话框：两个框分别填什么](add-plugin-dialog-annotated.png)
+
+### ① 第一个框（包名 / GitHub 地址 / 本地路径）
+
+**一次粘贴一个插件地址**，然后安装。仓库是多插件结构，所以地址末尾必须带 `&path:/plugins/<子目录>`。
+
+**推荐写法**（跟着 `main` 的最新提交走）：
+
+| 插件 | 名称 | 粘贴这个 |
+| --- | --- | --- |
+| 输入框时钟 | `dsh-plugin-clock` | `git+https://github.com/yujc94/dsh-plugin-market.git#main&path:/plugins/dsh-plugin-clock` |
+| 会话清理 | `@local/dsh-session-cleanup` | `git+https://github.com/yujc94/dsh-plugin-market.git#main&path:/plugins/session-cleanup` |
+| 侧边聊天 | `@local/dsh-side-chat` | `git+https://github.com/yujc94/dsh-plugin-market.git#main&path:/plugins/side-chat` |
+
+**固定版本写法**（和索引里完全一致，不会随仓库更新而变）：
+
+```
+git+https://github.com/yujc94/dsh-plugin-market.git#cbc85f20be24c1515d4a60b9e6dd28ca70c54068&path:/plugins/dsh-plugin-clock
+git+https://github.com/yujc94/dsh-plugin-market.git#83486dd135cbc9fe0dfd97520b4882f4dc2a601e&path:/plugins/session-cleanup
+git+https://github.com/yujc94/dsh-plugin-market.git#83486dd135cbc9fe0dfd97520b4882f4dc2a601e&path:/plugins/side-chat
+```
+
+### ② 第二个框（安装源）
+
+**保持默认「npm 官方源」就行**。它只在第一个框填 npm 包名（例如 `some-plugin`、`@scope/pkg`）时才起作用；GitHub 地址和 `.tgz` 直链都不走它，所以也不用改成「自定义地址」。
+
+> 这条在界面上也有说明：安装失败时如果卡在 GitHub，会提示「GitHub 地址和 .tgz 直链不经过安装源，需要本机能直接访问它或配置代理」。
+
+### 不要这样填（都是实测会被拒或失败的形式）
+
+| 填法 | 结果 |
+| --- | --- |
+| `https://github.com/yujc94/dsh-plugin-market` | 仓库根目录没有 `package.json`，报「安装命令失败，原因见安装详情」 |
+| `https://github.com/yujc94/dsh-plugin-market/tree/main/plugins/side-chat` | 直接拒绝：「无法识别这个包名或地址：a URL must point at a git repository or a tarball」 |
+| `https://github.com/yujc94/dsh-plugin-market/`（末尾斜杠） | 同上，被拒 |
+| `yujc94/dsh-plugin-market` | 被当成 npm 包名 →「无法识别这个包名或地址」 |
+| `@local/dsh-side-chat`（只填包名） | 走 npm 源查询，`@local/*` 没有发布到 npm →「未找到相关插件」 |
+
+---
+
+## 安装完成后
+
+- 插件页的「已安装」里会出现对应条目，默认是启用状态；界面没变化就先按 `Ctrl+R` 刷新一次页面。
+- 装进去的是 Git 依赖，记录在该 profile 的 `package.json` 里，形如：
+
+  ```
+  "@local/dsh-side-chat": "github:yujc94/dsh-plugin-market#main&path:/plugins/side-chat"
+  ```
+
+- 如果这台机器之前用本地目录装过同名插件，Git 安装会**替换**那条本地依赖记录（本地改动的代码就不再生效）。想保留本地开发版，别用这种方式覆盖。
+
+## 兼容性
+
+| 插件 | 声明的最低 DSH | 说明 |
+| --- | --- | --- |
+| 输入框时钟 | 索引里写 `>=0.2.0` | 纯界面插件，无宿主依赖 |
+| 会话清理 | `>=0.2.2-rc.1` | 用到会话活动查询 / 停止等接口 |
+| 侧边聊天 | 索引里写 `>=0.2.0` | 用到侧边栏与工作区接口 |
+
+与当前 DSH 不兼容时，安装会被**回滚**并提示「…与 DSH … 不兼容（要求 …）」，不会留下半装状态。
+
+## 常见报错对照
+
+| 界面提示 | 多半是什么原因 |
+| --- | --- |
+| 无法识别这个包名或地址：a URL must point at a git repository or a tarball | 地址带了 `/tree/…`、末尾斜杠，或路径段数不对 |
+| 无法识别这个包名或地址：not a package name the registry accepts | 填了 `owner/repo` 这种简写 |
+| 未找到相关插件 | 走了 npm 源：包名没有发布到 npm（`@local/*` 就是这样） |
+| 安装命令失败，原因见安装详情 | 最常见是仓库根目录没有 `package.json`（漏了 `&path:`），或克隆源站超时；点开详情看 pnpm 原始输出 |
+| 无法连接 github.com… | 这台机器访问不了 GitHub；Git 地址不走「安装源」，需要代理或换网络 |
+| ……与 DSH …… 不兼容 | 插件声明的 `engines.dsh` 高于当前 DSH 版本 |
+
+## 给维护者：改了插件之后
+
+```powershell
+cd C:\Users\hnczt\Documents\dsh-plugin-market
+.\market.cmd build        # 重新固定每个插件的 commit
+.\market.cmd validate
+git add -A; git commit -m "更新插件"; git push
+```
+
+`build` 会把「最后一次改动该插件目录的提交」写进索引，所以别人那边只要刷新「发现」就能看到新版本。用 `#main` 那种手动写法则始终安装分支最新代码，不需要重新记 commit。

@@ -9,10 +9,12 @@ index.json            # 生成物：市场索引，DSH 读取这个文件
 market.config.json    # 清单：市场标题、分类/标签、以及要收录哪些插件
 icons/                # 从各插件复制来的图标，供索引以同源相对路径引用
 plugins/<名称>/       # 一个插件 = 一个 bundle 包
+docs/                 # 图文安装教程与截图
 scripts/
   build-index.mjs     # 由清单 + Git 历史生成 index.json
   validate-index.mjs  # 离线校验 index.json（等价 DSH 的格式 1 校验）
   serve.mjs           # 本地静态服务，提供给 DSH 拉取
+  annotate-install-dialog.py / draw-install-routes.py  # 生成 docs/ 里的插图
 ```
 
 ## 快速开始
@@ -91,12 +93,20 @@ git+https://github.com/yujc94/dsh-plugin-market.git#<40 位 commit>&path:/plugin
 
 ## 在其他电脑上使用
 
-1. 在那台电脑安装 DeepSeek Harness（版本需满足插件声明，例如会话清理要求 `>=0.2.2-rc.1`）。
-2. 插件页的 Discover 标签里添加索引地址：
-   `https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/index.json`
-3. 从市场里点安装即可，Harness 会按索引里固定的 commit 克隆本仓库并安装对应子目录。
+完整的分步图文说明见 **[docs/install-guide.md](docs/install-guide.md)**（含对话框逐项标注与报错对照）。
 
-访问 GitHub 较慢时，可以先把索引文件下载到本机，用 `market.cmd serve` 或任意静态服务器提供 `http://` 地址后再添加。
+最短路径：插件页 → **「发现」** 标签 → 「添加索引源」→ 填
+`https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/index.json` → 选中插件点安装。
+
+这个仓库是「一个仓库放多个插件」的结构，所以在「添加插件」里手动粘贴地址时必须带子目录参数，否则会失败：
+
+| 填法 | 结果 |
+| --- | --- |
+| `git+https://github.com/yujc94/dsh-plugin-market.git#main&path:/plugins/side-chat` | ✅ 正确 |
+| `https://github.com/yujc94/dsh-plugin-market` | ❌ 根目录没有 `package.json` |
+| `https://github.com/yujc94/dsh-plugin-market/tree/main/plugins/side-chat` | ❌ 解析器直接拒绝 |
+
+对话框里的「安装源」（npm 源）与 GitHub 安装无关，保持默认即可。访问 GitHub 较慢时，可以先把索引文件下载到本机，用 `market.cmd serve` 或任意静态服务器提供 `http://` 地址后再添加。
 
 ## 已知限制
 
