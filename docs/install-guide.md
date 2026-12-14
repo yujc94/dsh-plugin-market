@@ -140,6 +140,40 @@ git+https://github.com/yujc94/dsh-plugin-market.git#83486dd135cbc9fe0dfd97520b48
 | 无法连接 github.com… | 这台机器访问不了 GitHub；Git 地址不走「安装源」，需要代理或换网络 |
 | ……与 DSH …… 不兼容 | 插件声明的 `engines.dsh` 高于当前 DSH 版本 |
 
+## 「无法连接 github.com」到底是什么意思
+
+这条提示**不一定是网络问题**。DSH 的判定方式很简单：安装日志里只要出现任何**含 `github.com` 字样的错误行**，就把失败归因为「无法连接该主机」。也就是说，一个 GitHub 返回的普通 **404**（地址写错）也会被显示成「无法连接 github.com」。
+
+典型误判：
+
+```
+[ERR_PNPM_FETCH_404] GET https://github.com/yujc94/dsh-plugin-market/main/index.json
+```
+
+这不是网络错误，而是**地址本身在 GitHub 上不存在**：
+
+| 地址 | 结果 |
+| --- | --- |
+| `https://github.com/yujc94/dsh-plugin-market/main/index.json` | ❌ 404（GitHub 网页路径，不是取文件地址） |
+| `https://raw.githubusercontent.com/yujc94/dsh-plugin-market/main/index.json` | ✅ 200，这才是索引地址 |
+| `https://github.com/yujc94/dsh-plugin-market/blob/main/index.json` | ✅ 200，但返回的是网页 HTML |
+
+0.3.x 的「索引源」对话框在填 Git 仓库地址时，内部用的是 `git+https://github.com/yujc94/dsh-plugin-market.git?path=index.json&ref=main`（走 git 协议，需要那台机器上有 `git`），**不会**拼出上面那个 404 地址。所以日志里出现它，说明它是被当成**依赖地址**塞进了安装：要么是那台电脑的 profile 里残留了这条记录，要么是把它粘进了「添加插件」。
+
+自查那一台电脑（PowerShell）：
+
+```powershell
+$p = "$env:USERPROFILE\.dsh\profiles\desktop"
+Select-String -Path "$p\package.json" -Pattern "dsh-plugin-market|subagent-codex"
+Select-String -Path "$p\pnpm-lock.yaml" -Pattern "dsh-plugin-market/main/index.json|subagent-codex"
+```
+
+如果命中 `.../main/index.json` 这种 4 段以上的地址，把对应依赖从 `package.json` 删掉（必要时同时删 `pnpm-lock.yaml` 里那一段），再用正确地址重装。
+
+> 另外，截图日志里还有一条独立的失败：
+> `@deepseek-ai/dsh-subagent-codex is not in the npm registry… No authorization header was set`
+> 这个包不属于 DSH，也不是本市场的插件，是那台电脑 profile 里的**遗留依赖**。`pnpm add` 会重新解析整个 profile 依赖树，这一条坏掉就足以让整次安装失败——需要单独清掉，否则装什么插件都会报错。
+
 ## 给维护者：改了插件之后
 
 ```powershell
